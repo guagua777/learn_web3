@@ -6,3 +6,95 @@ contract callee {
         return 3;
      }
 }
+
+
+// contract Test {
+//     uint public counter;
+
+//     function increase() public {
+//         counter = counter + 1;
+//     }
+
+//     function set(uint key, uint value) public {
+
+//     }
+
+//        // 具名调用
+//     // function callWithName() public {
+//     //     // set(2, 3);
+//     //     set({value: 2, key: 3});
+//     // }
+
+//     function callWithName() public {
+//         set(2, 3);
+//         set({value: 2, key: 3});
+//     }
+
+//     //  function internalFunc() public {
+//     //     increase();
+//     // }
+
+//     function internalFunc() public {
+//         increase();
+//     }
+
+//     function externalFunc() public {
+//         this.increase();
+//         // this.increase{value: 10, gas: 60000 }();
+//         // this.increase{ gas: 60000 }();  
+
+//     }
+
+//     function externalFun() public {
+//         this.increase();
+//         // this.increase{value: 10, gas: 6000}();
+//         this.increase{gas: 6000}();
+//     }
+
+//         function callThirdFunc(callee c) public pure {
+//         c.g(10);  // 最常见
+//         // c.g{ gas: 60000 }(10);
+//     }
+
+//     function callThirdFun(callee c) public pure {
+//         c.g(10);
+//         c.g{gas: 6000}(10);
+//     }
+
+
+// }
+
+contract TestCallFunc {
+    uint public counter ;
+
+    function increase() public {
+        counter = counter + 1;
+    }
+
+    function set(uint key, uint value) public {
+    }
+
+    // 具名调用
+    function callWithName() public {
+        // set(2, 3);
+        set({value: 2, key: 3});
+    }
+
+    function internalFunc() public {
+        increase();
+    }
+
+
+    function externalFunc() public {
+        this.increase();
+        // this.increase{value: 10, gas: 60000 }();
+        // this.increase{ gas: 60000 }();  
+
+    }
+
+    function callThirdFunc(callee c) public pure {
+        c.g(10);  // 最常见
+        // c.g{ gas: 60000 }(10);
+    }
+
+}
