@@ -7,14 +7,28 @@ library StorageSlot {
         address value;
     }
 
-    function getAddressSlot(
-        bytes32 slot
-    ) internal pure returns (AddressSlot storage r) {
+    function getAddressSlot(bytes32 slot) internal pure returns (AddressSlot storage r) {
         assembly {
             r.slot := slot
         }
     }
 }
+
+
+// library StorageSlot1 {
+
+//     struct AddressSlot {
+//         address value;
+//     }
+
+//     function getAddressSlot(bytes32 slot)  internal pure returns (AddressSlot storage r) {
+//         assembly {
+//             r.slot := slot
+//         }
+//     }
+
+// }
+
 
 
 
@@ -39,6 +53,29 @@ contract Counter {
         return counter;
     }
 }
+
+// contract Counter {
+//     uint private counter;
+
+//     constructor(uint x) {
+//         counter = x;
+//     }
+
+//     function init(uint x) public {
+//         counter = x;
+//     }
+
+//     function add(uint256 i) public {
+//         counter += 1;
+//     }
+
+//     function get() public view returns (uint) {
+//         return counter;
+//     }
+
+// }
+
+
 
 contract CounterV2 {
     uint private counter;
