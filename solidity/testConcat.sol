@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: GPL-3.0
+pragma solidity ^0.8.12;
+
+contract C {
+    string s = "Storage";
+    function f(bytes calldata bc, string memory sm, bytes16 b) public view {
+        string memory concatString = string.concat(s, string(bc), "Literal", sm);
+        assert((bytes(s).length + bc.length + 7 + bytes(sm).length) == bytes(concatString).length);
+
+        bytes memory concatBytes = bytes.concat(bytes(s), bc, bc[:2], "Literal", bytes(sm), b);
+        assert((bytes(s).length + bc.length + 2 + 7 + bytes(sm).length + b.length) == concatBytes.length);
+    }
+
+
+    // function g(bytes calldata bc, string memory sm, bytes16 b) public view {
+    //     string memory cs = string.concat(s, string(bc), "li", sm);
+    // }
+
+
+    function f1(uint len) public pure {
+        uint[] memory a = new uint[](7);
+        bytes memory b = new bytes(len);
+        assert(a.length == 7);
+        assert(b.length == len);
+        a[6] = 8;
+    }
+
+    function f2(uint len) public pure {
+        uint[] memory a = new uint[](7);
+        
+    }
+
+}
